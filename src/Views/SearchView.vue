@@ -38,7 +38,7 @@ const isFetching = ref(false);
 const apiError = ref('');
 
 // PASTE API KEY FROM https://rawg.io HERE:
-const RAWG_API_KEY = 'YOUR_RAWG_API_KEY_HERE'; 
+const RAWG_API_KEY = b5ada0882749426eb4d2035f8c3c774b; 
 
 const executeApiSearch = async (searchQuery) => {
   if (!searchQuery.trim()) return;
