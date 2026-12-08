@@ -46,17 +46,23 @@ const executeApiSearch = async (searchQuery) => {
   apiError.value = '';
   
   try {
-    const response = await fetch(`https://rawg.io{RAWG_API_KEY}&search=${encodeURIComponent(searchQuery)}&page_size=10`);
-    if (!response.ok) throw new Error('API Request Error');
+    const protocol = 'https://';
+    const host = 'api.rawg.io';
+    const endpoint = '/api/games';
+    const url = `${protocol}${host}${endpoint}?key=${RAWG_API_KEY}&search=${encodeURIComponent(searchQuery)}&page_size=10`;
+    
+    const response = await fetch(url);
+    
+    if (!response.ok) throw new Error('HTTP Error: ' + response.status);
     const data = await response.json();
     searchResults.value = data.results;
   } catch (err) {
-    apiError.value = 'Failed to fetch games. Check your RAWG API key in SearchView.vue.';
+    console.error('RAWG Fetch Error:', err);
+    apiError.value = err.message;
   } finally {
     isFetching.value = false;
   }
 };
-
 const isAlreadyTracked = (apiId) => props.games.some(g => g.id === apiId);
 
 const addGameToTracker = (rawgGame) => {
